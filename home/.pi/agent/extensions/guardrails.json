@@ -39,6 +39,19 @@
             "pattern": "credentials*.json"
           },
           {
+            "pattern": "secrets*.json"
+          },
+          {
+            "pattern": ".npmrc"
+          },
+          {
+            "pattern": ".pypirc"
+          },
+          {
+            "pattern": "(^|/)\\.docker/config\\.json$",
+            "regex": true
+          },
+          {
             "pattern": ".netrc"
           },
           {
@@ -64,15 +77,6 @@
           },
           {
             "pattern": ".env.template"
-          },
-          {
-            "pattern": ".env.localstack"
-          },
-          {
-            "pattern": ".env.localstack.params"
-          },
-          {
-            "pattern": ".env.localstack.secrets"
           }
         ],
         "protection": "noAccess",
@@ -82,17 +86,17 @@
       },
       {
         "id": "private-key-files",
-        "description": "SSH private material and private-key containers; public certificates remain readable",
+        "description": "SSH private material, key containers, and certificate files",
         "patterns": [
           { "pattern": "(^|/)\\.ssh(/|$)", "regex": true },
-          { "pattern": "\\.(?:pem|key|p12|pfx)$", "regex": true },
+          { "pattern": "\\.(?:crt|pem|key|p12|pfx)$", "regex": true },
           { "pattern": "(^|/)[^/]*_(?:rsa|ecdsa|ed25519)$", "regex": true }
         ],
         "allowedPatterns": [{ "pattern": "*.pub" }],
         "protection": "noAccess",
         "respectCwd": false,
         "onlyIfExists": false,
-        "blockMessage": "Private key access is blocked: {file}. Use the SSH agent for authentication; do not expose private key material."
+        "blockMessage": "Key or certificate access is blocked: {file}. Use the SSH agent for authentication; do not expose private key material."
       }
     ]
   },

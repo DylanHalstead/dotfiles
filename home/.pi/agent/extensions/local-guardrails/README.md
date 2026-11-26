@@ -2,12 +2,14 @@
 
 Adds credential-file and shell checks to the pinned `@aliou/pi-guardrails`
 package. [guardrails.json](../guardrails.json) owns the policy, including
-credential exceptions for example and LocalStack filenames.
+credential exceptions for example, sample, and template filenames.
 
 ## Path access
 
 Ordinary file operations do not require approval based on their location.
-Credential and private-key files remain blocked under the configured policy.
+Credential files and key or certificate files, including `.pem` and `.crt`,
+remain blocked under the configured policy. This includes `.npmrc`, `.pypirc`,
+`.docker/config.json`, `secrets*.json`, and `.env.localstack` files.
 
 ## Shell approvals and YOLO
 

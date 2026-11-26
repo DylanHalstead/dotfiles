@@ -35,5 +35,5 @@ carry execution progress. The spec owns requirements and decisions; the plan
 links to it without repeating them. Reuse the slug across artifacts.
 
 See the [prompt templates](agent/prompts/) for arguments and saving options,
-and [local guardrails](agent/extensions/local-guardrails/README.md) for path
-permissions and YOLO controls.
+and [local guardrails](agent/extensions/local-guardrails/README.md) for credential
+protection, command approvals, and YOLO controls.

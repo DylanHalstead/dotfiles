@@ -10,37 +10,7 @@
   "features": {
     "policies": true,
     "permissionGate": true,
-    "pathAccess": true
-  },
-  "pathAccess": {
-    "mode": "ask",
-    "applyTo": "all",
-    "allowedPaths": [
-      {
-        "kind": "file",
-        "path": "/dev/null"
-      },
-      {
-        "kind": "directory",
-        "path": "~/.agents"
-      },
-      {
-        "kind": "directory",
-        "path": "~/dotfiles"
-      },
-      {
-        "kind": "directory",
-        "path": "~/.pi/agent"
-      },
-      {
-        "kind": "directory",
-        "path": "~/.pi/profiles"
-      },
-      {
-        "kind": "directory",
-        "path": "~/Library/pnpm/global"
-      }
-    ]
+    "pathAccess": false
   },
   "policies": {
     "rules": [

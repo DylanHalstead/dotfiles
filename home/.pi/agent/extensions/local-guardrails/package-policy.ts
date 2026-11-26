@@ -11,18 +11,12 @@ const root = realpathSync(join(getAgentDir(), "npm/node_modules/@aliou/pi-guardr
 const require = createRequire(join(root, "package.json"));
 export const { parse: parseShell } = require("@aliou/sh") as typeof import("@aliou/sh");
 
-export interface InspectionPath {
-  readonly kind: "file" | "directory";
-  readonly path: string;
-}
-
 export type CommandDecision =
   | { readonly kind: "upstream-denial" }
   | { readonly kind: "deny"; readonly reason: string; readonly terminate?: boolean }
   | { readonly kind: "confirm"; readonly reason: string };
 
 export interface PackagePolicy {
-  readonly documentationPaths: readonly InspectionPath[];
   shellTargets(input: Record<string, unknown>, cwd: string): Promise<string[]>;
   fileDenial(path: string, toolName: string, cwd: string): Promise<string | undefined>;
   /** Decoded invocations supplement raw policy without replacing upstream prompts or grants. */
@@ -56,9 +50,6 @@ export async function loadPackagePolicy(exec: ExtensionAPI["exec"]): Promise<Pac
     join(root, "extensions/permission-gate/rules.ts")
   );
   const { isCommandAllowed } = await import(join(root, "extensions/permission-gate/grants.ts"));
-  const { piDocumentationPaths } = await import(
-    join(root, "extensions/path-access/dynamic-resources.ts")
-  );
   const { targetsForTool } = await import(join(root, "extensions/path-access/targets.ts"));
   const { walkCommands, wordToString } = await import(join(root, "src/core/shell/ast.ts"));
   const { classifyCommandArgs } = await import(join(root, "src/core/shell/command-args.ts"));
@@ -66,8 +57,6 @@ export async function loadPackagePolicy(exec: ExtensionAPI["exec"]): Promise<Pac
   await configLoader.load();
 
   return {
-    documentationPaths: piDocumentationPaths(),
-
     async shellTargets(input, cwd) {
       const targets = new Set<string>(await targetsForTool("bash", input, cwd, exec));
       const operands = new Set<string>();

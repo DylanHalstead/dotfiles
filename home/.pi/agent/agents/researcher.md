@@ -5,7 +5,6 @@ tools: read, grep, find, ls, web_enable, web_search, fetch_content, get_search_c
 extensions:
   - ../extensions/local-guardrails/index.ts
   - ../npm/node_modules/@aliou/pi-guardrails/extensions/guardrails/index.ts
-  - ../npm/node_modules/@aliou/pi-guardrails/extensions/path-access/index.ts
   - ../npm/node_modules/pi-web-access/index.ts
 defaultContext: fresh
 inheritProjectContext: true

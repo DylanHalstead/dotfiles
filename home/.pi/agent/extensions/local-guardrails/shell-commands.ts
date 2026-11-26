@@ -4,6 +4,7 @@ import type { Statement, Word, WordPart } from "@aliou/sh";
 import { isToolCallEventType, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 import { parseShell, type PackagePolicy } from "./package-policy.ts";
+import { unsafeRgSearch } from "./search-guard.ts";
 
 const SHELLS = new Set(["bash", "sh", "zsh"]);
 const COMMAND_WRAPPERS = new Set(["env", "command", "exec"]);
@@ -80,6 +81,8 @@ type Invocation = readonly (string | undefined)[];
 interface ShellAnalysis {
   readonly cloud: CloudDecision;
   readonly invocations: readonly string[];
+  readonly searches: readonly Invocation[];
+  readonly unparsedSearch: boolean;
 }
 
 interface CloudPolicy {
@@ -203,6 +206,16 @@ export function registerCommandGuards(
       };
     }
 
+    if (
+      analysis.unparsedSearch ||
+      (await Promise.all(analysis.searches.map(unsafeRgSearch))).some(Boolean)
+    ) {
+      return {
+        block: true,
+        reason: "Bash rg searches with unsupported options or directory content searches are blocked. Use the grep tool or name explicit absolute files.",
+      };
+    }
+
     const decision = await policy.commandDecision(command, analysis.invocations);
     if (decision?.kind === "upstream-denial") return;
     if (decision?.kind === "deny") {
@@ -271,9 +284,13 @@ function commandOperands(args: readonly string[]): string[] | undefined {
 function analyzeShell(command: string): ShellAnalysis {
   const calls: Invocation[] = [];
   const invocations: string[] = [];
+  const searches: Invocation[] = [];
+  let unparsedSearch = false;
   const fallback: ShellAnalysis = {
     cloud: CLOUD_TEXT.test(command) ? "confirm" : "none",
     invocations,
+    searches,
+    unparsedSearch: /\brg\b/.test(command),
   };
   try {
     const parsed = parseShell(command);
@@ -288,12 +305,20 @@ function analyzeShell(command: string): ShellAnalysis {
     const call = unwrapCommand(original);
     const cli = call[0] && basename(call[0]);
     invocations.push(policyCommand(call));
+    if (cli === "rg") searches.push(call.slice(1));
+    // xargs appends operands at runtime, so an explicit file cannot prove a content search is safe.
+    if (cli === "xargs") {
+      const rg = call.findIndex((word, index) => index > 0 && !!word && basename(word) === "rg");
+      if (rg >= 0) searches.push([...call.slice(rg + 1), undefined]);
+    }
 
     const script = cli && SHELLS.has(cli) ? shellScript(call) : undefined;
     if (script) {
       const nested = analyzeShell(script);
       invocations.push(...nested.invocations);
-      if (nested.cloud === "secret") return { cloud: "secret", invocations };
+      searches.push(...nested.searches);
+      unparsedSearch ||= nested.unparsedSearch;
+      if (nested.cloud === "secret") return { cloud: "secret", invocations, searches, unparsedSearch };
       if (nested.cloud !== "none") cloud = "confirm";
     }
 
@@ -302,7 +327,7 @@ function analyzeShell(command: string): ShellAnalysis {
       if (wrapped) {
         calls.push(wrapped);
       } else if (call.some((word) => word !== undefined && CLOUD_TEXT.test(word))) {
-        if (containsCredentialCommand(call)) return { cloud: "secret", invocations };
+        if (containsCredentialCommand(call)) return { cloud: "secret", invocations, searches, unparsedSearch };
         cloud = "confirm";
       }
       continue;
@@ -324,7 +349,7 @@ function analyzeShell(command: string): ShellAnalysis {
       const separator = call.indexOf("--");
       const vaultArgs = call.slice(1, separator < 0 ? undefined : separator);
       if (classifyCloudCommand(cli, vaultArgs.map((word) => word ?? "<unresolved>")) === "secret") {
-        return { cloud: "secret", invocations };
+        return { cloud: "secret", invocations, searches, unparsedSearch };
       }
       const wrapped = vaultCommand(call);
       // Even unrecognized vault options must not hide known AWS credential output.
@@ -338,7 +363,7 @@ function analyzeShell(command: string): ShellAnalysis {
           call.slice(aws + 1).map((word) => word ?? "<unresolved>"),
         ) === "secret"
       ) {
-        return { cloud: "secret", invocations };
+        return { cloud: "secret", invocations, searches, unparsedSearch };
       }
       if (wrapped) {
         const executable = unwrapCommand(wrapped)[0];
@@ -352,14 +377,14 @@ function analyzeShell(command: string): ShellAnalysis {
       cli,
       call.slice(1).map((word) => word ?? "<unresolved>"),
     );
-    if (decision === "secret") return { cloud: "secret", invocations };
+    if (decision === "secret") return { cloud: "secret", invocations, searches, unparsedSearch };
     if (call.some((word) => word === undefined)) {
       cloud = "confirm";
       continue;
     }
     if (decision === "confirm" || cloud === "none") cloud = decision;
   }
-  return { cloud, invocations };
+  return { cloud, invocations, searches, unparsedSearch };
 }
 
 function containsCredentialCommand(call: Invocation): boolean {

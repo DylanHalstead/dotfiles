@@ -2,6 +2,9 @@
   "lastChangelogVersion": "1.6.1",
   "theme": "dracula",
   "defaultThinkingLevel": "medium",
+  "defaultTools": [
+    "+grep"
+  ],
   "hideThinkingBlock": true,
   "compaction": {
     "enabled": false

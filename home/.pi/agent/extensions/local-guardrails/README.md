@@ -11,6 +11,14 @@ Credential files and key or certificate files, including `.pem` and `.crt`,
 remain blocked under the configured policy. This includes `.npmrc`, `.pypirc`,
 `.docker/config.json`, `secrets*.json`, and `.env.localstack` files.
 
+## Shell searches
+
+Recognized Bash `rg` content searches require explicit absolute file paths.
+Use the native `grep` tool for directory content searches; it withholds results
+from protected filenames. Filename-only `rg` searches remain available. Unknown
+`rg` options and `xargs rg` are blocked because they can change the output or
+add operands at runtime.
+
 ## Shell approvals and YOLO
 
 Recognized AWS, GCloud, and kubectl inspection passes. Supported `aws-vault exec`,
@@ -33,4 +41,6 @@ Recognized file targets are checked through symlinks. Unresolvable targets are
 blocked.
 
 Grep withholds protected or ambiguous results, though ripgrep may still open
-protected files. Narrow the glob or read an allowed file directly.
+protected files. Filename-only `rg` searches can also open protected files.
+Narrow the glob or read an allowed file directly. Other search programs and
+unrecognized wrappers are not covered by the Bash `rg` guard.

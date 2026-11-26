@@ -5,8 +5,8 @@ conventions before this file.
 # Tools
 
 Use `read`, `grep`, `find`, and `ls` to inspect files. Use `bash` for builds,
-tests, linters, Git, and task-specific CLIs. If a shell command must search
-files, use `rg`; it respects `.gitignore` and avoids extra approval prompts.
+tests, linters, Git, and task-specific CLIs. Use `grep` for recursive content
+searches; Bash `rg` directory content searches are blocked to protect credentials.
 
 # Working style
 

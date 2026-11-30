@@ -3,31 +3,31 @@
   "skills": {
     "domain-driven-design": {
       "source": "DylanHalstead/skills",
-      "commit": "daba25c2977300fcb353ee68a0e2749d37cb672c",
+      "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
       "sourceType": "github",
       "skillPath": "skills/domain-driven-design/SKILL.md",
-      "computedHash": "8a4832d1ea5ba7c6229cb2f9bb725e33a54f2c73e53a7cfb7d1aeed9ad1f74dd"
+      "computedHash": "bdc1d9f95c3602a91743c3577b70a6bb383630156f3f913e1925139d81484faf"
     },
     "engineering-standard": {
       "source": "DylanHalstead/skills",
-      "commit": "daba25c2977300fcb353ee68a0e2749d37cb672c",
+      "commit": "19a78f0cc4829df67a3a0b875b7b91c22749dabf",
       "sourceType": "github",
       "skillPath": "skills/engineering-standard/SKILL.md",
-      "computedHash": "d07c977d4f1637bbe7f1aa8eddf3b355a3d06ed09c993760bcb2462e5621222d"
+      "computedHash": "cd7f5d20e50f27aec3d2a44f0c59f97ef8f111dc7cd4776d093efa34591f11eb"
     },
     "frontend-development": {
       "source": "DylanHalstead/skills",
-      "commit": "daba25c2977300fcb353ee68a0e2749d37cb672c",
+      "commit": "19a78f0cc4829df67a3a0b875b7b91c22749dabf",
       "sourceType": "github",
       "skillPath": "skills/frontend-development/SKILL.md",
-      "computedHash": "0fc6528c5eb1911009d81279687f94fcbd3efc0a044d1902c1101f31f7d18658"
+      "computedHash": "0f0479c0d9565db2e3ea280c77db5e376028a32836dfb8a206dff841af2dcb7c"
     },
     "go-development": {
       "source": "DylanHalstead/skills",
-      "commit": "daba25c2977300fcb353ee68a0e2749d37cb672c",
+      "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
       "sourceType": "github",
       "skillPath": "skills/go-development/SKILL.md",
-      "computedHash": "fa2228c086a4ffbcb8eb7a8c0400d6ccf8a7a135c8e56595bbabdaf1781d0da1"
+      "computedHash": "2b8280615dde2b47ccf28475d00555514915abdce1e714aa675d5bb014a4a34d"
     },
     "humanizer": {
       "source": "blader/humanizer",
@@ -38,10 +38,10 @@
     },
     "issue-authoring": {
       "source": "DylanHalstead/skills",
-      "commit": "daba25c2977300fcb353ee68a0e2749d37cb672c",
+      "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
       "sourceType": "github",
       "skillPath": "skills/issue-authoring/SKILL.md",
-      "computedHash": "a8dd93b99c05d80179cb58c0b9120d456a3367c3505ce19e065b59646b53bd3a"
+      "computedHash": "60e67d4e13dbba3115007f0f0a6ff69cf6d99ec81a8672002ecfa42f824a4a96"
     },
     "linear-cli": {
       "source": "schpet/linear-cli",
@@ -66,17 +66,17 @@
     },
     "pr-description": {
       "source": "DylanHalstead/skills",
-      "commit": "daba25c2977300fcb353ee68a0e2749d37cb672c",
+      "commit": "19a78f0cc4829df67a3a0b875b7b91c22749dabf",
       "sourceType": "github",
       "skillPath": "skills/pr-description/SKILL.md",
-      "computedHash": "cc16aecf7b11d71bc7ed2d19a03dda1c36528ec5a9da0834e29e29e79d13359f"
+      "computedHash": "85ee5c1c4e04284f0a47319b53a0c1451b7df69ff711b5ddf7ed5a5edefe60ff"
     },
     "ruby-development": {
       "source": "DylanHalstead/skills",
-      "commit": "daba25c2977300fcb353ee68a0e2749d37cb672c",
+      "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
       "sourceType": "github",
       "skillPath": "skills/ruby-development/SKILL.md",
-      "computedHash": "6bab067b38e1c5b5b786802ff8b86a6a8904d5f96cf6d89093fb6006c8c64ec4"
+      "computedHash": "d074de44c6727ea04f9b83fb6cbac8795133d45a4ce3683c2735b6f79ceb0c7b"
     },
     "sentry-cli": {
       "source": "cli.sentry.dev",
@@ -87,24 +87,24 @@
     },
     "skill-creator": {
       "source": "DylanHalstead/skills",
-      "commit": "daba25c2977300fcb353ee68a0e2749d37cb672c",
+      "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
       "sourceType": "github",
       "skillPath": "skills/skill-creator/SKILL.md",
-      "computedHash": "9b0a19145f496168c0ee23894d549305d64c6e6d601168ac42b7c6d1e4968542"
+      "computedHash": "9d57e3d5df3619284c9ef76f5804f50eb6e3dad270a6b7f661226815f570a094"
     },
     "software-design-philosophy": {
       "source": "DylanHalstead/skills",
-      "commit": "bbabdf06c72eee6c7eb539b3c5dc5b93b9df4a80",
+      "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
       "sourceType": "github",
       "skillPath": "skills/software-design-philosophy/SKILL.md",
-      "computedHash": "4295f88ab034dd10fdba378474a1efdaab995f92fec4ce681875e1585e5b3f7c"
+      "computedHash": "b17b3a93e2094abadac1ff4c7af002b7f3a85f91053e95ee7d857f02ac4b402b"
     },
     "user-interface-design": {
       "source": "DylanHalstead/skills",
-      "commit": "daba25c2977300fcb353ee68a0e2749d37cb672c",
+      "commit": "19a78f0cc4829df67a3a0b875b7b91c22749dabf",
       "sourceType": "github",
       "skillPath": "skills/user-interface-design/SKILL.md",
-      "computedHash": "46e1dddb975ae135029c2cd18f5a65a1733274f747fe2c7060d2f73d9ba25817"
+      "computedHash": "ba5075c6d5fe2321e52b97ce2a7c41e1050352dccbeb02f56284e4a7d57338b1"
     },
     "vercel-react-best-practices": {
       "source": "vercel-labs/agent-skills",
@@ -115,10 +115,10 @@
     },
     "visual-design": {
       "source": "DylanHalstead/skills",
-      "commit": "daba25c2977300fcb353ee68a0e2749d37cb672c",
+      "commit": "19a78f0cc4829df67a3a0b875b7b91c22749dabf",
       "sourceType": "github",
       "skillPath": "skills/visual-design/SKILL.md",
-      "computedHash": "fbaa81deb399d283ed20bcde89b8256dac33918d5d5946ee2c9eefff6a4861e3"
+      "computedHash": "348f4ed34e408c240215e1f564a6aeee7c8bc0e064a8dbcdcfd96ecd6988e4ef"
     }
   }
 }

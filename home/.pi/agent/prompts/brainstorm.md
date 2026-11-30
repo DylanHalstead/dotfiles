@@ -20,9 +20,8 @@ approaches, not building one. Write an artifact only when the request contains
 
 1. Read `~/.agents/skills/engineering-standard/SKILL.md` in full. Follow its
    routing instructions to load the companion and repository skills relevant
-   to this task. The code quality bars do not require critiquing implementations
-   you have not decided to build. Understand the request, and ask clarifying
-   questions before researching if the goal is ambiguous.
+   to this task. Inspect implementation details only when they could change the
+   recommendation. If the goal is ambiguous, clarify it before researching.
 2. Search the codebase efficiently: escalate `find` → `grep` → `read` rather
    than reading whole trees, and issue independent searches in parallel. Stop
    searching when you can name the constraint you were looking for.

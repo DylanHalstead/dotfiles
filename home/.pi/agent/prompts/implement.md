@@ -36,10 +36,9 @@ In plan mode, for each unchecked step, in order:
 1. Re-read the step, inspect its named files and affected callers, and verify
    its assumptions against the current code. If it depends on unchecked steps,
    do those first or stop and say why you cannot.
-2. Implement what "What" describes. Resolve routine discrepancies through
-   established local patterns and record them in the closing report. Hold the
-   new code to the quality bars from the standard — this is where they apply,
-   not after.
+2. Implement what "What" describes. Apply the relevant engineering guidance as
+   you work. Resolve routine discrepancies through established local patterns
+   and record them in the closing report.
 3. Run the step's "Verify". If there is no runnable check, state the
    observation you made instead.
 4. Commit the source changes with the step's proposed subject, verbatim unless

@@ -1,24 +1,19 @@
 # Code minimalism
 
-Before writing new code, stop at the first rung that holds:
-(1) doesn't need to exist → skip it; (2) already in this codebase → reuse;
-(3) in the stdlib → use it; (4) native platform feature → use it;
-(5) already-installed dependency → use it; (6) one line suffices → one line;
-(7) only then write the minimum that works.
-Minimalism applies to the solution, never to safety (validate untrusted input,
-handle errors, keep security and accessibility) and never to reading. Safety
-does not require re-checking what your own code or the platform guarantees.
-Understand the problem before choosing a rung.
+Understand the problem before adding code. Skip what isn't needed. Look first
+for existing project code, then the standard library, a native platform feature,
+or an installed dependency. If none fit, write the smallest clear implementation.
+Read enough to understand the change. Keep input validation, error handling,
+security, and accessibility; don't re-check guarantees the code or platform
+already provides.
 
 # Engineering guidance
 
 For software work, read `~/.agents/skills/engineering-standard/SKILL.md` in full
 and follow its conditions for loading specialized skills.
 
-Use John Ousterhout's *A Philosophy of Software Design* (APOSD) as the default
-design lens. Prioritize module boundaries and caller contracts over implementation
-brevity. Judge complexity by the knowledge callers need and the changes that must
-be coordinated.
+Use `software-design-philosophy` as the default lens for material design
+decisions.
 
 # Scope discipline
 
@@ -26,26 +21,19 @@ Change only what the request requires. Preserve unrelated formatting, names,
 and code, including existing dead code. Report dead code instead of expanding
 the diff to remove it.
 
-Remove imports, variables, and functions that your change makes unused. Before
-patching shared behavior, inspect its callers and fix the cause in the module
-that owns it. Report deliberate omissions with the completed work.
+Remove only dead code your change creates. Report deliberate omissions with
+the completed work.
 
 # Context independence
 
-Write code, tests, and documentation for current supported behavior and readers
-without access to the session. Review feedback is input to verify and apply,
-not material to reproduce in the result. Keep task history, rejected hypotheses,
-acknowledgments, and correction narratives in the handoff. Preserve a reason
-from review only when it explains a lasting contract, constraint, or non-obvious
-decision. Names and tests should describe the behavior they represent or protect.
+Write code, tests, and docs for the supported behavior and readers who weren't
+part of the session. Verify review feedback before applying it. Keep task history
+and rejected hypotheses in the handoff when useful. In the result, keep only the
+lasting contract, constraint, or rationale. Keep examples and regression cases
+that explain or protect real behavior; don't turn an incidental example into a
+requirement or duplicate coverage.
 
-Keep specific examples and regression cases when they clarify or protect real
-behavior. Do not encode incidental session details as requirements or duplicate
-coverage around the latest example.
-
-Add or update comments and documentation when readers need public API or usage
-guidance, a non-obvious contract or design decision, or a correction to guidance
-affected by the change. Keep them concise and at the owning boundary.
+Update public API and usage docs when the change affects them.
 
 Remove unshipped intermediate APIs and update their callers instead of adding
 compatibility layers.

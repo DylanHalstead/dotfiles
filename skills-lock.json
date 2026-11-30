@@ -94,10 +94,10 @@
     },
     "software-design-philosophy": {
       "source": "DylanHalstead/skills",
-      "commit": "daba25c2977300fcb353ee68a0e2749d37cb672c",
+      "commit": "bbabdf06c72eee6c7eb539b3c5dc5b93b9df4a80",
       "sourceType": "github",
       "skillPath": "skills/software-design-philosophy/SKILL.md",
-      "computedHash": "808ab7aa05790568e990ce309edf7eb870b93c510101682a0820eb5e72182735"
+      "computedHash": "4295f88ab034dd10fdba378474a1efdaab995f92fec4ce681875e1585e5b3f7c"
     },
     "user-interface-design": {
       "source": "DylanHalstead/skills",

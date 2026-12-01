@@ -23,6 +23,9 @@ Establish the scope and review kind before reviewing:
   the branch changes it produced, and add one question to the pass: did the
   change deliver what the plan specified? A checked step that did not fully
   land is a finding.
+- **A standalone design or plan — artifact review.** When asked to critique the
+  proposal itself rather than its implementation, review the supplied artifact
+  and its assumptions. Do not require a branch diff.
 - **The repository — static audit.** Do not try to read everything. Start from
   entry points, module boundaries, and the highest-traffic paths, then follow
   the evidence. Say what you sampled and what you deliberately skipped.
@@ -103,8 +106,9 @@ it saves.
 
 ## Pass 3 — write the review
 
-Write findings as [Conventional Comments](https://conventionalcomments.org/).
-The internal certainty labels guide reasoning; do not expose them in the final
+Give each finding two parts: an explanation for the reviewer and a draft
+[Conventional Comment](https://conventionalcomments.org/) for the author. The
+internal certainty labels guide reasoning; do not expose them in the final
 review.
 
 Map candidates to comments:
@@ -123,9 +127,23 @@ Map candidates to comments:
 
 ### Frame comments for a technical conversation
 
-Comment on the code, not the author. Keep each comment focused on one decision
-and anchor it where that behavior is owned. Include enough evidence to understand
-and act without repeating the surrounding code or the investigation history.
+For change reviews, verify the inline anchor against the reviewed diff. Pick a
+changed line that introduces the behavior or makes the contract mismatch
+visible. Cite unchanged callers, dependencies, or contracts as evidence in the
+explanation, even when the failure occurs there. If no changed line is an
+honest anchor, label the draft `PR-level comment`. For static audits, cite the
+relevant code location. For standalone designs and plans, cite a relevant line
+or section, or label the draft `Artifact-level comment` if it applies throughout.
+
+In the explanation, trace the triggering input or state through the relevant
+code to the observable result. For a contract mismatch, name what each side
+supplies or expects and what fails first. For questions, distinguish verified
+behavior from the missing evidence. Use a concrete example when it makes the
+mechanism easier to follow.
+
+Write the draft as if it will be pasted on its own. Comment on the code, not
+the author. Keep it focused on one decision and include enough context to act
+without relying on the explanation. Leave investigation history out of both.
 
 - **Established defect:** state the observed behavior, triggering case, and
   concrete impact directly. Explain why it matters and suggest a sound fix
@@ -175,27 +193,24 @@ skills: <repo skills you loaded, or "none">
 
 **Verdict:** approve | comment | request changes
 
-<One or two sentences explaining the merge decision.>
+<One or two sentences explaining the verdict. In a change review, state the
+merge impact; otherwise state the impact on the code or proposal.>
 
 ## Findings
 
-### `<file>:<line>`
+### <short finding title>
 
-**issue (blocking): <concise consequence or required change>**
+**What’s wrong or uncertain:** <Trigger, relevant code or contract, and
+observable consequence. Cite supporting `file:line` locations as needed.>
 
-<Observed behavior, triggering state, and concrete impact.>
+**Draft PR comment** — `<changed-file>:<line>` or `PR-level comment`
 
-**Suggestion:** <a sound direction for the fix>
+> **<Conventional Comment label>: <consequence or question>**
+>
+> <Standalone comment with the essential context and fix direction or question.>
 
-### `<file>:<line>`
-
-**question: <the unresolved contract or behavior>**
-
-<Observed behavior and the requirement or assumption behind the concern. Ask one
-focused question about the intended behavior or missing evidence; explain what
-answer would confirm or dismiss the concern.>
-
-(repeat in merge-impact order; use the appropriate Conventional Comment label)
+(Repeat in impact order. For a static audit or standalone design or plan
+review, use **Draft comment** with the relevant code or artifact anchor.)
 
 ## Systemic Pattern
 

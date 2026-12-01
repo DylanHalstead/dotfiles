@@ -10,10 +10,10 @@
     },
     "engineering-standard": {
       "source": "DylanHalstead/skills",
-      "commit": "19a78f0cc4829df67a3a0b875b7b91c22749dabf",
+      "commit": "b49fb4bb8ec41ebf63bbb6aceeb8b454a7b748eb",
       "sourceType": "github",
       "skillPath": "skills/engineering-standard/SKILL.md",
-      "computedHash": "cd7f5d20e50f27aec3d2a44f0c59f97ef8f111dc7cd4776d093efa34591f11eb"
+      "computedHash": "d46136ae24de4e2e4c8a7f4248510fb51add7fe79db93de025edc5ec44332620"
     },
     "frontend-development": {
       "source": "DylanHalstead/skills",

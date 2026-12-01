@@ -82,8 +82,8 @@
       "source": "cli.sentry.dev",
       "sourceUrl": "https://cli.sentry.dev",
       "sourceType": "well-known",
-      "computedHash": "68223d92c72c46d60c4af88a4d94483832f175f63115f321ee013ac679d8f91c",
-      "wellKnownDigest": "sha256:4f58eeb2804e095c500cc9ade9d362e4b10f9ccf50e8f50507a5794bb51d0adc"
+      "computedHash": "8c5fb5752096f0e47831735f070787d768618520bcac0573fafcd34584744a00",
+      "wellKnownDigest": "sha256:e277920fd7b67bf489743a9bfcc0da337b9e397e62dd40da9052a8b5d717b636"
     },
     "skill-creator": {
       "source": "DylanHalstead/skills",

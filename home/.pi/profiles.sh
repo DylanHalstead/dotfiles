@@ -87,7 +87,11 @@ pi-profiles-setup() {
   echo "    Personal account: run  pi -p personal  then /login"
 }
 
-pi() {
+pi() (
+  # Other repos use these keys, but Pi uses Vertex project/location auth.
+  # Unset them only for Pi to avoid the Google SDK's key-precedence message.
+  unset GEMINI_API_KEY GOOGLE_API_KEY
+
   if [ -n "${PI_CODING_AGENT_DIR:-}" ]; then
     command pi "$@"
     return
@@ -114,7 +118,7 @@ pi() {
   _pi_scope=$(_pi_profile_model_scope "$_pi_profile") || return
   PI_CODING_AGENT_DIR="$_pi_dir" command pi --models "$_pi_scope" "$@" || _pi_rc=$?
   return "$_pi_rc"
-}
+)
 
 pi-profile() {
   [ "$#" -eq 1 ] || { echo "usage: pi-profile <name>" >&2; return 2; }

@@ -1,124 +1,131 @@
 {
-  "version": 2,
   "skills": {
-    "domain-driven-design": {
+    "design-doc": {
+      "commit": "177506db48ec819a77f7dbdb1b569c42ee13871a",
+      "computedHash": "7c8d5f35e07a610534f34d700d405bea2060b0ac85cf57dddcaa953f290184d2",
+      "skillPath": "skills/design-doc/SKILL.md",
       "source": "DylanHalstead/skills",
+      "sourceType": "github"
+    },
+    "domain-driven-design": {
       "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
-      "sourceType": "github",
+      "computedHash": "bdc1d9f95c3602a91743c3577b70a6bb383630156f3f913e1925139d81484faf",
       "skillPath": "skills/domain-driven-design/SKILL.md",
-      "computedHash": "bdc1d9f95c3602a91743c3577b70a6bb383630156f3f913e1925139d81484faf"
+      "source": "DylanHalstead/skills",
+      "sourceType": "github"
     },
     "engineering-standard": {
-      "source": "DylanHalstead/skills",
       "commit": "b49fb4bb8ec41ebf63bbb6aceeb8b454a7b748eb",
-      "sourceType": "github",
+      "computedHash": "d46136ae24de4e2e4c8a7f4248510fb51add7fe79db93de025edc5ec44332620",
       "skillPath": "skills/engineering-standard/SKILL.md",
-      "computedHash": "d46136ae24de4e2e4c8a7f4248510fb51add7fe79db93de025edc5ec44332620"
+      "source": "DylanHalstead/skills",
+      "sourceType": "github"
     },
     "frontend-development": {
-      "source": "DylanHalstead/skills",
-      "commit": "19a78f0cc4829df67a3a0b875b7b91c22749dabf",
-      "sourceType": "github",
+      "commit": "177506db48ec819a77f7dbdb1b569c42ee13871a",
+      "computedHash": "080ff883cd519f746e0a6d96d017dcc50db8f62a5a9934f28a9d9d108bf2be85",
       "skillPath": "skills/frontend-development/SKILL.md",
-      "computedHash": "0f0479c0d9565db2e3ea280c77db5e376028a32836dfb8a206dff841af2dcb7c"
+      "source": "DylanHalstead/skills",
+      "sourceType": "github"
     },
     "go-development": {
-      "source": "DylanHalstead/skills",
       "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
-      "sourceType": "github",
+      "computedHash": "2b8280615dde2b47ccf28475d00555514915abdce1e714aa675d5bb014a4a34d",
       "skillPath": "skills/go-development/SKILL.md",
-      "computedHash": "2b8280615dde2b47ccf28475d00555514915abdce1e714aa675d5bb014a4a34d"
+      "source": "DylanHalstead/skills",
+      "sourceType": "github"
     },
     "humanizer": {
-      "source": "blader/humanizer",
       "commit": "a32f24407364c74c812b43c15926d638bee1e072",
-      "sourceType": "github",
+      "computedHash": "6da5d71e32eb66770b4c1ebe38b7e5c271bfca6290c9248aeb8449a84dbfe914",
       "skillPath": "SKILL.md",
-      "computedHash": "6da5d71e32eb66770b4c1ebe38b7e5c271bfca6290c9248aeb8449a84dbfe914"
+      "source": "blader/humanizer",
+      "sourceType": "github"
     },
     "issue-authoring": {
-      "source": "DylanHalstead/skills",
-      "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
-      "sourceType": "github",
+      "commit": "177506db48ec819a77f7dbdb1b569c42ee13871a",
+      "computedHash": "81d7641a0fdf1f433fc2b76b94acc506e5670bbd9042b5024189d5c25557a824",
       "skillPath": "skills/issue-authoring/SKILL.md",
-      "computedHash": "60e67d4e13dbba3115007f0f0a6ff69cf6d99ec81a8672002ecfa42f824a4a96"
+      "source": "DylanHalstead/skills",
+      "sourceType": "github"
     },
     "linear-cli": {
-      "source": "schpet/linear-cli",
       "commit": "71b402dcd4d2930b62571e2e39057808f11e9bd1",
-      "sourceType": "github",
+      "computedHash": "eee853b04965bde7d1844b4bd05ba6e16892bcc7da8c6e020891ea84bdc51f58",
       "skillPath": "skills/linear-cli/SKILL.md",
-      "computedHash": "eee853b04965bde7d1844b4bd05ba6e16892bcc7da8c6e020891ea84bdc51f58"
+      "source": "schpet/linear-cli",
+      "sourceType": "github"
     },
     "pi-subagents": {
-      "source": "nicobailon/pi-subagents",
       "commit": "d75001352364e7ae0a48d8ebd1d4aa16bab2e5c7",
-      "sourceType": "github",
+      "computedHash": "11b2408bb92ec2c7a15c96151c7b2ae6cf6964bdcaec54630e7f5a473d6a77e1",
       "skillPath": "skills/pi-subagents/SKILL.md",
-      "computedHash": "11b2408bb92ec2c7a15c96151c7b2ae6cf6964bdcaec54630e7f5a473d6a77e1"
+      "source": "nicobailon/pi-subagents",
+      "sourceType": "github"
     },
     "playwriter": {
-      "source": "remorses/playwriter",
       "commit": "53939bcdd9a6a9fd489454cadba41dfd0dbd5b4f",
-      "sourceType": "github",
+      "computedHash": "d2755860f84efc92672bcf7f71f32fae51cac9ae0ef35fadb824e3333d894950",
       "skillPath": "skills/playwriter/SKILL.md",
-      "computedHash": "d2755860f84efc92672bcf7f71f32fae51cac9ae0ef35fadb824e3333d894950"
+      "source": "remorses/playwriter",
+      "sourceType": "github"
     },
     "pr-description": {
-      "source": "DylanHalstead/skills",
       "commit": "19a78f0cc4829df67a3a0b875b7b91c22749dabf",
-      "sourceType": "github",
+      "computedHash": "85ee5c1c4e04284f0a47319b53a0c1451b7df69ff711b5ddf7ed5a5edefe60ff",
       "skillPath": "skills/pr-description/SKILL.md",
-      "computedHash": "85ee5c1c4e04284f0a47319b53a0c1451b7df69ff711b5ddf7ed5a5edefe60ff"
+      "source": "DylanHalstead/skills",
+      "sourceType": "github"
     },
     "ruby-development": {
-      "source": "DylanHalstead/skills",
       "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
-      "sourceType": "github",
+      "computedHash": "d074de44c6727ea04f9b83fb6cbac8795133d45a4ce3683c2735b6f79ceb0c7b",
       "skillPath": "skills/ruby-development/SKILL.md",
-      "computedHash": "d074de44c6727ea04f9b83fb6cbac8795133d45a4ce3683c2735b6f79ceb0c7b"
+      "source": "DylanHalstead/skills",
+      "sourceType": "github"
     },
     "sentry-cli": {
-      "source": "cli.sentry.dev",
-      "sourceUrl": "https://cli.sentry.dev",
-      "sourceType": "well-known",
       "computedHash": "8c5fb5752096f0e47831735f070787d768618520bcac0573fafcd34584744a00",
+      "source": "cli.sentry.dev",
+      "sourceType": "well-known",
+      "sourceUrl": "https://cli.sentry.dev",
       "wellKnownDigest": "sha256:e277920fd7b67bf489743a9bfcc0da337b9e397e62dd40da9052a8b5d717b636"
     },
     "skill-creator": {
-      "source": "DylanHalstead/skills",
       "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
-      "sourceType": "github",
+      "computedHash": "9d57e3d5df3619284c9ef76f5804f50eb6e3dad270a6b7f661226815f570a094",
       "skillPath": "skills/skill-creator/SKILL.md",
-      "computedHash": "9d57e3d5df3619284c9ef76f5804f50eb6e3dad270a6b7f661226815f570a094"
+      "source": "DylanHalstead/skills",
+      "sourceType": "github"
     },
     "software-design-philosophy": {
-      "source": "DylanHalstead/skills",
       "commit": "69c6319aacc61876744635bd518945f22de7c3ad",
-      "sourceType": "github",
+      "computedHash": "b17b3a93e2094abadac1ff4c7af002b7f3a85f91053e95ee7d857f02ac4b402b",
       "skillPath": "skills/software-design-philosophy/SKILL.md",
-      "computedHash": "b17b3a93e2094abadac1ff4c7af002b7f3a85f91053e95ee7d857f02ac4b402b"
+      "source": "DylanHalstead/skills",
+      "sourceType": "github"
     },
     "user-interface-design": {
-      "source": "DylanHalstead/skills",
-      "commit": "19a78f0cc4829df67a3a0b875b7b91c22749dabf",
-      "sourceType": "github",
+      "commit": "177506db48ec819a77f7dbdb1b569c42ee13871a",
+      "computedHash": "32c0b42430ecf323509179fcab2a228bee3d07ccbb30238887ae638332fd3395",
       "skillPath": "skills/user-interface-design/SKILL.md",
-      "computedHash": "ba5075c6d5fe2321e52b97ce2a7c41e1050352dccbeb02f56284e4a7d57338b1"
+      "source": "DylanHalstead/skills",
+      "sourceType": "github"
     },
     "vercel-react-best-practices": {
-      "source": "vercel-labs/agent-skills",
       "commit": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
-      "sourceType": "github",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
       "skillPath": "skills/react-best-practices/SKILL.md",
-      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299"
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     },
     "visual-design": {
-      "source": "DylanHalstead/skills",
-      "commit": "19a78f0cc4829df67a3a0b875b7b91c22749dabf",
-      "sourceType": "github",
+      "commit": "177506db48ec819a77f7dbdb1b569c42ee13871a",
+      "computedHash": "8979371de968773bb16496f6c1a18def5a2bff50afa324feeffea33e622f6dd7",
       "skillPath": "skills/visual-design/SKILL.md",
-      "computedHash": "348f4ed34e408c240215e1f564a6aeee7c8bc0e064a8dbcdcfd96ecd6988e4ef"
+      "source": "DylanHalstead/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

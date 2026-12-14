@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "dracula",
   "defaultThinkingLevel": "medium",
   "defaultTools": [
@@ -60,5 +60,6 @@
     "{\"source\":\"npm:pi-subagents@0.88.1\",\"scope\":\"user\"}": "0.88.1",
     "{\"source\":\"npm:@aliou/pi-guardrails@0.24.1\",\"scope\":\"user\"}": "0.24.1",
     "{\"source\":\"npm:pi-subagents@0.90.0\",\"scope\":\"user\"}": "0.90.0"
-  }
+  },
+  "radiusIntroShown": true
 }

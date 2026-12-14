@@ -19,8 +19,8 @@
   "tuiMode": "fullscreen",
   "packages": [
     "npm:pi-web-access",
-    "npm:@dylanhalstead/pi-model-switch-guard@0.1.2",
-    "npm:@dylanhalstead/pi-inline-skills@0.1.2",
+    "npm:@dylanhalstead/pi-model-switch-guard@0.1.3",
+    "npm:@dylanhalstead/pi-inline-skills@0.1.3",
     {
       "source": "npm:@aliou/pi-guardrails@0.24.1",
       "extensions": [

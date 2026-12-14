@@ -56,13 +56,6 @@
       "source": "schpet/linear-cli",
       "sourceType": "github"
     },
-    "pi-subagents": {
-      "commit": "d75001352364e7ae0a48d8ebd1d4aa16bab2e5c7",
-      "computedHash": "11b2408bb92ec2c7a15c96151c7b2ae6cf6964bdcaec54630e7f5a473d6a77e1",
-      "skillPath": "skills/pi-subagents/SKILL.md",
-      "source": "nicobailon/pi-subagents",
-      "sourceType": "github"
-    },
     "playwriter": {
       "commit": "53939bcdd9a6a9fd489454cadba41dfd0dbd5b4f",
       "computedHash": "d2755860f84efc92672bcf7f71f32fae51cac9ae0ef35fadb824e3333d894950",
